@@ -42,8 +42,10 @@
             z-index: 99999; background: #05070A; display: flex; justify-content: center; align-items: center;
             transition: opacity 1s ease;
         }
+        /* Laptop / landscape: video seedhi (vertical) aur bilkul center mein, stretch nahi hogi */
         #intro-video {
-            width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%; object-fit: contain; object-position: center center;
+            position: absolute; top: 0; left: 0; background: #000;
         }
         #intro-logo {
             position: relative; width: 250px; opacity: 0; transform: scale(0.9);
@@ -273,9 +275,13 @@
             .footer-brand p { margin: 0 auto; }
             .footer-social { justify-content: center; }
 
-            /* Video Intro Mobile Fix */
-            #intro-video { object-fit: contain; background: #000; }
             #intro-logo { width: 180px; }
+        }
+
+        /* Mobile (portrait): video poori screen par upar se neeche tak cover */
+        @media (max-width: 900px) and (orientation: portrait) {
+            #video-intro-container { height: 100vh; height: 100dvh; }
+            #intro-video { object-fit: cover; object-position: center center; }
         }
 
         @media (max-width: 480px) {
@@ -584,121 +590,121 @@
 
         // ================= PRODUCTS DATA ARRAY =================
         const products = [
-            // --- SUMMER: GENZ COLLECTION (SHIRTS) - Rs. 2000 ---
-            { id: 1, img: "images/street-rebel-t-shirt.jpg", name: "STREET REBEL T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 2, img: "images/spike-graphic-t-shirt.jpg", name: "SPIKE GRAPHIC T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 3, img: "images/dont-give-up-t-shirt.jpg", name: "DON’T GIVE UP T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 4, img: "images/blue-phantom-t-shirt.jpg", name: "BLUE PHANTOM T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 5, img: "images/seek-t-shirt.jpg", name: "SEEK T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 6, img: "images/cheerful-t-shirt.jpg", name: "CHEERFUL T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 7, img: "images/pink-glow-t-shirt.jpg", name: "PINK GLOW T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 11, img: "images/universe-t-shirt.jpg", name: "UNIVERSE T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 12, img: "images/solar-system-t-shirt.jpg", name: "SOLAR SYSTEM T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 13, img: "images/neon-printed-t-shirt.jpg", name: "NEON PRINTED T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 14, img: "images/better-days-ahead-t-shirt.jpg", name: "BETTER DAYS AHEAD T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 15, img: "images/break-rules-t-shirt.jpg", name: "BREAK RULES T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 16, img: "images/dark-spike-t-shirt.jpg", name: "DARK SPIKE T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 17, img: "images/spider-man-t-shirt.jpg", name: "SPIDER-MAN T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 18, img: "images/spider-man-t-shirt-2.jpg", name: "SPIDER-MAN T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 19, img: "images/spider-man-t-shirt-3.jpg", name: "SPIDER-MAN T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 20, img: "images/spider-man-t-shirt-4.jpg", name: "SPIDER-MAN T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 21, img: "images/spider-man-t-shirt-5.jpg", name: "SPIDER-MAN T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 22, img: "images/spider-man-t-shirt-6.jpg", name: "SPIDER-MAN T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 23, img: "images/spider-man-t-shirt-7.jpg", name: "SPIDER-MAN T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 24, img: "images/ronaldo-t-shirt.jpg", name: "RONALDO T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 25, img: "images/ronaldo-t-shirt-2.jpg", name: "RONALDO T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 26, img: "images/ronaldo-t-shirt-3.jpg", name: "RONALDO T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 27, img: "images/ronaldo-t-shirt-4.jpg", name: "RONALDO T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 28, img: "images/ronaldo-t-shirt-5.jpg", name: "RONALDO T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 29, img: "images/ronaldo-t-shirt-6.jpg", name: "RONALDO T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 30, img: "images/real-madrid-t-shirt.jpg", name: "REAL MADRID T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 31, img: "images/siempre-madrid-t-shirt.jpg", name: "SIEMPRE MADRID T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 32, img: "images/ronaldo-t-shirt-7.jpg", name: "RONALDO T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 33, img: "images/ronaldo-t-shirt-8.jpg", name: "RONALDO T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
-            { id: 34, img: "images/billie-eilish-arabic-t-shirt.jpg", name: "BILLIE EILISH ARABIC T-SHIRT", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            // --- SUMMER: GENZ COLLECTION (SHIRTS) - Rs. 1999 ---
+            { id: 1, img: "images/street-rebel-t-shirt.jpg", name: "STREET REBEL T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 2, img: "images/spike-graphic-t-shirt.jpg", name: "SPIKE GRAPHIC T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 3, img: "images/dont-give-up-t-shirt.jpg", name: "DON’T GIVE UP T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 4, img: "images/blue-phantom-t-shirt.jpg", name: "BLUE PHANTOM T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 5, img: "images/seek-t-shirt.jpg", name: "SEEK T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 6, img: "images/cheerful-t-shirt.jpg", name: "CHEERFUL T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 7, img: "images/pink-glow-t-shirt.jpg", name: "PINK GLOW T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 11, img: "images/universe-t-shirt.jpg", name: "UNIVERSE T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 12, img: "images/solar-system-t-shirt.jpg", name: "SOLAR SYSTEM T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 13, img: "images/neon-printed-t-shirt.jpg", name: "NEON PRINTED T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 14, img: "images/better-days-ahead-t-shirt.jpg", name: "BETTER DAYS AHEAD T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 15, img: "images/break-rules-t-shirt.jpg", name: "BREAK RULES T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 16, img: "images/dark-spike-t-shirt.jpg", name: "DARK SPIKE T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 17, img: "images/spider-man-t-shirt.jpg", name: "SPIDER-MAN T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 18, img: "images/spider-man-t-shirt-2.jpg", name: "SPIDER-MAN T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 19, img: "images/spider-man-t-shirt-3.jpg", name: "SPIDER-MAN T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 20, img: "images/spider-man-t-shirt-4.jpg", name: "SPIDER-MAN T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 21, img: "images/spider-man-t-shirt-5.jpg", name: "SPIDER-MAN T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 22, img: "images/spider-man-t-shirt-6.jpg", name: "SPIDER-MAN T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 23, img: "images/spider-man-t-shirt-7.jpg", name: "SPIDER-MAN T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 24, img: "images/ronaldo-t-shirt.jpg", name: "RONALDO T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 25, img: "images/ronaldo-t-shirt-2.jpg", name: "RONALDO T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 26, img: "images/ronaldo-t-shirt-3.jpg", name: "RONALDO T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 27, img: "images/ronaldo-t-shirt-4.jpg", name: "RONALDO T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 28, img: "images/ronaldo-t-shirt-5.jpg", name: "RONALDO T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 29, img: "images/ronaldo-t-shirt-6.jpg", name: "RONALDO T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 30, img: "images/real-madrid-t-shirt.jpg", name: "REAL MADRID T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 31, img: "images/siempre-madrid-t-shirt.jpg", name: "SIEMPRE MADRID T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 32, img: "images/ronaldo-t-shirt-7.jpg", name: "RONALDO T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 33, img: "images/ronaldo-t-shirt-8.jpg", name: "RONALDO T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
+            { id: 34, img: "images/billie-eilish-arabic-t-shirt.jpg", name: "BILLIE EILISH ARABIC T-SHIRT", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt. Customize print/text available at checkout.", isCustomizable: true },
             // 4 Lana Del Rey Shirts
-            { id: 35, img: "images/lana-del-rey-t-shirt-1.jpg", name: "LANA DEL REY T-SHIRT 1", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt.", isCustomizable: true },
-            { id: 36, img: "images/lana-del-rey-t-shirt-2.jpg", name: "LANA DEL REY T-SHIRT 2", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt.", isCustomizable: true },
-            { id: 37, img: "images/lana-del-rey-t-shirt-3.jpg", name: "LANA DEL REY T-SHIRT 3", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt.", isCustomizable: true },
-            { id: 38, img: "images/lana-del-rey-t-shirt-4.jpg", name: "LANA DEL REY T-SHIRT 4", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt.", isCustomizable: true },
+            { id: 35, img: "images/lana-del-rey-t-shirt-1.jpg", name: "LANA DEL REY T-SHIRT 1", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt.", isCustomizable: true },
+            { id: 36, img: "images/lana-del-rey-t-shirt-2.jpg", name: "LANA DEL REY T-SHIRT 2", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt.", isCustomizable: true },
+            { id: 37, img: "images/lana-del-rey-t-shirt-3.jpg", name: "LANA DEL REY T-SHIRT 3", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt.", isCustomizable: true },
+            { id: 38, img: "images/lana-del-rey-t-shirt-4.jpg", name: "LANA DEL REY T-SHIRT 4", category: "Summer Shirts", season: "summer", price: "1999", desc: "Premium GenZ shirt.", isCustomizable: true },
 
-            // --- SUMMER: URDU COLLECTION - Rs. 2000 ---
+            // --- SUMMER: URDU COLLECTION - Rs. 1999 ---
 
-            { id: 41, img: "images/urdu-t-shirt-2.jpg", name: "وقت گزر جائے گا T-SHIRT", category: "Urdu Collection", season: "summer", price: "2000", desc: "Premium Urdu collection shirt.", isCustomizable: true },
-            { id: 42, img: "images/urdu-t-shirt-3.jpg", name: "چپ کر T-SHIRT", category: "Urdu Collection", season: "summer", price: "2000", desc: "Premium Urdu collection shirt.", isCustomizable: true },
-            { id: 43, img: "images/urdu-t-shirt-4.jpg", name: "گلابی عربی T-SHIRT", category: "Urdu Collection", season: "summer", price: "2000", desc: "Premium Urdu collection shirt.", isCustomizable: true },
-            { id: 44, img: "images/urdu-t-shirt-5.jpg", name: "سب کو سب نہیں ملتا T-SHIRT", category: "Urdu Collection", season: "summer", price: "2000", desc: "Premium Urdu collection shirt.", isCustomizable: true },
-            { id: 45, img: "images/urdu-t-shirt-6.jpg", name: "منزل T-SHIRT", category: "Urdu Collection", season: "summer", price: "2000", desc: "Premium Urdu collection shirt.", isCustomizable: true },
-            { id: 46, img: "images/urdu-t-shirt-7.jpg", name: "رزق کی خوبصورتی T-SHIRT", category: "Urdu Collection", season: "summer", price: "2000", desc: "Premium Urdu collection shirt.", isCustomizable: true },
-            { id: 47, img: "images/urdu-t-shirt-8.jpg", name: "سب ٹھیک ہے T-SHIRT", category: "Urdu Collection", season: "summer", price: "2000", desc: "Premium Urdu collection shirt.", isCustomizable: true },
+            { id: 41, img: "images/urdu-t-shirt-2.jpg", name: "وقت گزر جائے گا T-SHIRT", category: "Urdu Collection", season: "summer", price: "1999", desc: "Premium Urdu collection shirt.", isCustomizable: true },
+            { id: 42, img: "images/urdu-t-shirt-3.jpg", name: "چپ کر T-SHIRT", category: "Urdu Collection", season: "summer", price: "1999", desc: "Premium Urdu collection shirt.", isCustomizable: true },
+            { id: 43, img: "images/urdu-t-shirt-4.jpg", name: "گلابی عربی T-SHIRT", category: "Urdu Collection", season: "summer", price: "1999", desc: "Premium Urdu collection shirt.", isCustomizable: true },
+            { id: 44, img: "images/urdu-t-shirt-5.jpg", name: "سب کو سب نہیں ملتا T-SHIRT", category: "Urdu Collection", season: "summer", price: "1999", desc: "Premium Urdu collection shirt.", isCustomizable: true },
+            { id: 45, img: "images/urdu-t-shirt-6.jpg", name: "منزل T-SHIRT", category: "Urdu Collection", season: "summer", price: "1999", desc: "Premium Urdu collection shirt.", isCustomizable: true },
+            { id: 46, img: "images/urdu-t-shirt-7.jpg", name: "رزق کی خوبصورتی T-SHIRT", category: "Urdu Collection", season: "summer", price: "1999", desc: "Premium Urdu collection shirt.", isCustomizable: true },
+            { id: 47, img: "images/urdu-t-shirt-8.jpg", name: "سب ٹھیک ہے T-SHIRT", category: "Urdu Collection", season: "summer", price: "1999", desc: "Premium Urdu collection shirt.", isCustomizable: true },
 
-            // --- SUMMER: DESI HIP HOP - Rs. 2000 ---
-            { id: 50, img: "images/sidhu-moose-wala-295-goat-t-shirt.jpg", name: "SIDHU MOOSE WALA 295 GOAT T-SHIRT", category: "Desi Hip Hop", season: "summer", price: "2000", desc: "Desi Hip Hop Collection.", isCustomizable: true },
-            { id: 51, img: "images/diljit-dosanjh-born-to-shine-t-shirt.jpg", name: "DILJIT DOSANJH BORN TO SHINE T-SHIRT", category: "Desi Hip Hop", season: "summer", price: "2000", desc: "Desi Hip Hop Collection.", isCustomizable: true },
-            { id: 52, img: "images/barota-t-shirt.jpg", name: "BAROTA T-SHIRT", category: "Desi Hip Hop", season: "summer", price: "2000", desc: "Desi Hip Hop Collection.", isCustomizable: true },
-            { id: 53, img: "images/legend-never-die-t-shirt.jpg", name: "LEGEND NEVER DIE T-SHIRT", category: "Desi Hip Hop", season: "summer", price: "2000", desc: "Desi Hip Hop Collection.", isCustomizable: true },
-            { id: 54, img: "images/seedhe-maut-t-shirt.jpg", name: "SEEDHE MAUT T-SHIRT", category: "Desi Hip Hop", season: "summer", price: "2000", desc: "Desi Hip Hop Collection.", isCustomizable: true },
-            { id: 55, img: "images/desi-hip-hop-t-shirt.jpg", name: "DESI HIP HOP T-SHIRT", category: "Desi Hip Hop", season: "summer", price: "2000", desc: "Desi Hip Hop Collection.", isCustomizable: true },
+            // --- SUMMER: DESI HIP HOP - Rs. 1999 ---
+            { id: 50, img: "images/sidhu-moose-wala-295-goat-t-shirt.jpg", name: "SIDHU MOOSE WALA 295 GOAT T-SHIRT", category: "Desi Hip Hop", season: "summer", price: "1999", desc: "Desi Hip Hop Collection.", isCustomizable: true },
+            { id: 51, img: "images/diljit-dosanjh-born-to-shine-t-shirt.jpg", name: "DILJIT DOSANJH BORN TO SHINE T-SHIRT", category: "Desi Hip Hop", season: "summer", price: "1999", desc: "Desi Hip Hop Collection.", isCustomizable: true },
+            { id: 52, img: "images/barota-t-shirt.jpg", name: "BAROTA T-SHIRT", category: "Desi Hip Hop", season: "summer", price: "1999", desc: "Desi Hip Hop Collection.", isCustomizable: true },
+            { id: 53, img: "images/legend-never-die-t-shirt.jpg", name: "LEGEND NEVER DIE T-SHIRT", category: "Desi Hip Hop", season: "summer", price: "1999", desc: "Desi Hip Hop Collection.", isCustomizable: true },
+            { id: 54, img: "images/seedhe-maut-t-shirt.jpg", name: "SEEDHE MAUT T-SHIRT", category: "Desi Hip Hop", season: "summer", price: "1999", desc: "Desi Hip Hop Collection.", isCustomizable: true },
+            { id: 55, img: "images/desi-hip-hop-t-shirt.jpg", name: "DESI HIP HOP T-SHIRT", category: "Desi Hip Hop", season: "summer", price: "1999", desc: "Desi Hip Hop Collection.", isCustomizable: true },
 
-            // --- SUMMER: BAGGY PANTS - Rs. 3000 ---
-            { id: 100, img: "images/black-baggy-trouser.jpg", name: "BLACK BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1600", desc: "Classic baggy trouser." },
-            { id: 101, img: "images/charcoal-baggy-trouser.jpg", name: "CHARCOAL BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1600", desc: "Classic baggy trouser." },
-            { id: 102, img: "images/grey-baggy-trouser.jpg", name: "GREY BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1600", desc: "Classic baggy trouser." },
-            { id: 103, img: "images/batch-trouser.jpg", name: "BATCH TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1800", desc: "Classic baggy trouser." },
-            { id: 104, img: "images/printed-baggy-trouser.jpg", name: "PRINTED BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1800", desc: "Classic baggy trouser." },
-            { id: 105, img: "images/printed-baggy-trouser-2.jpg", name: "PRINTED BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1800", desc: "Classic baggy trouser." },
+            // --- SUMMER: BAGGY PANTS - Rs. 1599 & 1799 ---
+            { id: 100, img: "images/black-baggy-trouser.jpg", name: "BLACK BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1599", desc: "Classic baggy trouser." },
+            { id: 101, img: "images/charcoal-baggy-trouser.jpg", name: "CHARCOAL BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1599", desc: "Classic baggy trouser." },
+            { id: 102, img: "images/grey-baggy-trouser.jpg", name: "GREY BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1599", desc: "Classic baggy trouser." },
+            { id: 103, img: "images/batch-trouser.jpg", name: "BATCH TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1799", desc: "Classic baggy trouser." },
+            { id: 104, img: "images/printed-baggy-trouser.jpg", name: "PRINTED BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1799", desc: "Classic baggy trouser." },
+            { id: 105, img: "images/printed-baggy-trouser-2.jpg", name: "PRINTED BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1799", desc: "Classic baggy trouser." },
 
-            // --- SUMMER: PREMIUM BAGGY JEANS - Rs. 3000 ---
-            { id: 110, img: "images/blue-baggy-jeans.jpg", name: "LIGHT BLUE BAGGY JEANS", category: "Premium Baggy Jeans", season: "summer", price: "3000", desc: "Premium denim jeans." },
-            { id: 111, img: "images/straight-leg-baggy-jeans.jpg", name: "GREY BAGGY JEANS", category: "Premium Baggy Jeans", season: "summer", price: "3000", desc: "Premium denim jeans." },
-            { id: 112, img: "images/baggy-jeans.jpg", name: "CLASSIC BLUE BAGGY JEANS", category: "Premium Baggy Jeans", season: "summer", price: "3000", desc: "Premium denim jeans." },
-            { id: 113, img: "images/black-baggy-jeans.jpg", name: "BLACK BAGGY JEANS", category: "Premium Baggy Jeans", season: "summer", price: "3000", desc: "Premium denim jeans." },
-            { id: 114, img: "images/blue-straight-leg-baggy-jeans.jpg", name: "BLUE STRAIGHT LEG JEANS", category: "Premium Baggy Jeans", season: "summer", price: "3000", desc: "Premium denim jeans." },
-            { id: 115, img: "images/black-baggy-jeans-2.jpg", name: "VINTAGE BLUE BAGGY JEANS", category: "Premium Baggy Jeans", season: "summer", price: "3000", desc: "Premium denim jeans." },
+            // --- SUMMER: PREMIUM BAGGY JEANS - Rs. 2999 ---
+            { id: 110, img: "images/blue-baggy-jeans.jpg", name: "LIGHT BLUE BAGGY JEANS", category: "Premium Baggy Jeans", season: "summer", price: "2999", desc: "Premium denim jeans." },
+            { id: 111, img: "images/straight-leg-baggy-jeans.jpg", name: "GREY BAGGY JEANS", category: "Premium Baggy Jeans", season: "summer", price: "2999", desc: "Premium denim jeans." },
+            { id: 112, img: "images/baggy-jeans.jpg", name: "CLASSIC BLUE BAGGY JEANS", category: "Premium Baggy Jeans", season: "summer", price: "2999", desc: "Premium denim jeans." },
+            { id: 113, img: "images/black-baggy-jeans.jpg", name: "BLACK BAGGY JEANS", category: "Premium Baggy Jeans", season: "summer", price: "2999", desc: "Premium denim jeans." },
+            { id: 114, img: "images/blue-straight-leg-baggy-jeans.jpg", name: "BLUE STRAIGHT LEG JEANS", category: "Premium Baggy Jeans", season: "summer", price: "2999", desc: "Premium denim jeans." },
+            { id: 115, img: "images/black-baggy-jeans-2.jpg", name: "VINTAGE BLUE BAGGY JEANS", category: "Premium Baggy Jeans", season: "summer", price: "2999", desc: "Premium denim jeans." },
 
-            // --- SUMMER: ACID WASH - Rs. 2500 ---
-            { id: 120, img: "images/acid-wash-shirt.jpg", name: "ACID WASH SHIRT", category: "Acid Wash", season: "summer", price: "2500", desc: "Vintage acid wash shirt." },
-            { id: 121, img: "images/acid-wash-trouser.jpg", name: "ACID WASH TROUSER", category: "Acid Wash", season: "summer", price: "2500", desc: "Trendy acid wash trouser." },
+            // --- SUMMER: ACID WASH - Rs. 2499 ---
+            { id: 120, img: "images/acid-wash-shirt.jpg", name: "ACID WASH SHIRT", category: "Acid Wash", season: "summer", price: "2499", desc: "Vintage acid wash shirt." },
+            { id: 121, img: "images/acid-wash-trouser.jpg", name: "ACID WASH TROUSER", category: "Acid Wash", season: "summer", price: "2499", desc: "Trendy acid wash trouser." },
 
-            // --- WINTER: SIMPLE HOODIES - Rs. 1800 ---
-            { id: 200, img: "images/cream-hoodie.jpg", name: "CREAM HOODIE", category: "Winter Plain Hoodies", season: "winter", price: "1800", desc: "Comfortable plain hoodie." },
-            { id: 201, img: "images/navy-blue-hoodie.jpg", name: "NAVY BLUE HOODIE", category: "Winter Plain Hoodies", season: "winter", price: "1800", desc: "Comfortable plain hoodie." },
-            { id: 202, img: "images/gray-hoodie.jpg", name: "GRAY HOODIE", category: "Winter Plain Hoodies", season: "winter", price: "1800", desc: "Comfortable plain hoodie." },
-            { id: 203, img: "images/brown-hoodie.jpg", name: "BROWN HOODIE", category: "Winter Plain Hoodies", season: "winter", price: "1800", desc: "Comfortable plain hoodie." },
-            { id: 204, img: "images/black-hoodie.jpg", name: "BLACK HOODIE", category: "Winter Plain Hoodies", season: "winter", price: "1800", desc: "Comfortable plain hoodie." },
+            // --- WINTER: SIMPLE HOODIES - Rs. 1799 ---
+            { id: 200, img: "images/cream-hoodie.jpg", name: "CREAM HOODIE", category: "Winter Plain Hoodies", season: "winter", price: "1799", desc: "Comfortable plain hoodie." },
+            { id: 201, img: "images/navy-blue-hoodie.jpg", name: "NAVY BLUE HOODIE", category: "Winter Plain Hoodies", season: "winter", price: "1799", desc: "Comfortable plain hoodie." },
+            { id: 202, img: "images/gray-hoodie.jpg", name: "GRAY HOODIE", category: "Winter Plain Hoodies", season: "winter", price: "1799", desc: "Comfortable plain hoodie." },
+            { id: 203, img: "images/brown-hoodie.jpg", name: "BROWN HOODIE", category: "Winter Plain Hoodies", season: "winter", price: "1799", desc: "Comfortable plain hoodie." },
+            { id: 204, img: "images/black-hoodie.jpg", name: "BLACK HOODIE", category: "Winter Plain Hoodies", season: "winter", price: "1799", desc: "Comfortable plain hoodie." },
 
-            // --- WINTER: SIMPLE SWEATSHIRTS - Rs. 1750 ---
-            { id: 300, img: "images/batch-sweatshirt.jpg", name: "BATCH SWEATSHIRT", category: "Winter Sweatshirts", season: "winter", price: "1750", desc: "Classic sweatshirt." },
-            { id: 301, img: "images/brown-sweatshirt.jpg", name: "BROWN SWEATSHIRT", category: "Winter Sweatshirts", season: "winter", price: "1750", desc: "Classic sweatshirt." },
-            { id: 302, img: "images/grey-sweatshirt.jpg", name: "GREY SWEATSHIRT", category: "Winter Sweatshirts", season: "winter", price: "1750", desc: "Classic sweatshirt." },
-            { id: 303, img: "images/black-sweatshirt.jpg", name: "BLACK SWEATSHIRT", category: "Winter Sweatshirts", season: "winter", price: "1750", desc: "Classic sweatshirt." },
-            { id: 304, img: "images/navy-sweatshirt.jpg", name: "NAVY SWEATSHIRT", category: "Winter Sweatshirts", season: "winter", price: "1750", desc: "Classic sweatshirt." },
-            { id: 305, img: "images/pink-sweatshirt.jpg", name: "PINK SWEATSHIRT", category: "Winter Sweatshirts", season: "winter", price: "1750", desc: "Classic sweatshirt." },
-            { id: 306, img: "images/sweatshirt-grey.jpg", name: "SWEATSHIRT GREY", category: "Winter Sweatshirts", season: "winter", price: "1750", desc: "Classic sweatshirt." },
-            { id: 307, img: "images/sweatshirt-green.jpg", name: "SWEATSHIRT GREEN", category: "Winter Sweatshirts", season: "winter", price: "1750", desc: "Classic sweatshirt." },
-            { id: 308, img: "images/sweatshirt-batch.jpg", name: "SWEATSHIRT BATCH", category: "Winter Sweatshirts", season: "winter", price: "1750", desc: "Classic sweatshirt." },
-            { id: 309, img: "images/sweatshirt-black.jpg", name: "SWEATSHIRT BLACK", category: "Winter Sweatshirts", season: "winter", price: "1750", desc: "Classic sweatshirt." },
-            { id: 310, img: "images/sweatshirt-pink.jpg", name: "SWEATSHIRT PINK", category: "Winter Sweatshirts", season: "winter", price: "1750", desc: "Classic sweatshirt." },
+            // --- WINTER: SIMPLE SWEATSHIRTS - Rs. 1749 ---
+            { id: 300, img: "images/batch-sweatshirt.jpg", name: "BATCH SWEATSHIRT", category: "Winter Sweatshirts", season: "winter", price: "1749", desc: "Classic sweatshirt." },
+            { id: 301, img: "images/brown-sweatshirt.jpg", name: "BROWN SWEATSHIRT", category: "Winter Sweatshirts", season: "winter", price: "1749", desc: "Classic sweatshirt." },
+            { id: 302, img: "images/grey-sweatshirt.jpg", name: "GREY SWEATSHIRT", category: "Winter Sweatshirts", season: "winter", price: "1749", desc: "Classic sweatshirt." },
+            { id: 303, img: "images/black-sweatshirt.jpg", name: "BLACK SWEATSHIRT", category: "Winter Sweatshirts", season: "winter", price: "1749", desc: "Classic sweatshirt." },
+            { id: 304, img: "images/navy-sweatshirt.jpg", name: "NAVY SWEATSHIRT", category: "Winter Sweatshirts", season: "winter", price: "1749", desc: "Classic sweatshirt." },
+            { id: 305, img: "images/pink-sweatshirt.jpg", name: "PINK SWEATSHIRT", category: "Winter Sweatshirts", season: "winter", price: "1749", desc: "Classic sweatshirt." },
+            { id: 306, img: "images/sweatshirt-grey.jpg", name: "SWEATSHIRT GREY", category: "Winter Sweatshirts", season: "winter", price: "1749", desc: "Classic sweatshirt." },
+            { id: 307, img: "images/sweatshirt-green.jpg", name: "SWEATSHIRT GREEN", category: "Winter Sweatshirts", season: "winter", price: "1749", desc: "Classic sweatshirt." },
+            { id: 308, img: "images/sweatshirt-batch.jpg", name: "SWEATSHIRT BATCH", category: "Winter Sweatshirts", season: "winter", price: "1749", desc: "Classic sweatshirt." },
+            { id: 309, img: "images/sweatshirt-black.jpg", name: "SWEATSHIRT BLACK", category: "Winter Sweatshirts", season: "winter", price: "1749", desc: "Classic sweatshirt." },
+            { id: 310, img: "images/sweatshirt-pink.jpg", name: "SWEATSHIRT PINK", category: "Winter Sweatshirts", season: "winter", price: "1749", desc: "Classic sweatshirt." },
 
-            // --- WINTER: PRINTED HOODIES - Rs. 2000 & 2500 ---
-            { id: 400, img: "images/bmw-m4-hoodie.jpg", name: "BMW M4 HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2000", desc: "Stylish printed hoodie." },
-            { id: 401, img: "images/behind-hoodie.jpg", name: "BEHIND HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2000", desc: "Stylish printed hoodie." },
-            { id: 402, img: "images/mustang-hoodie.jpg", name: "MUSTANG HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2000", desc: "Stylish printed hoodie." },
-            { id: 403, img: "images/bmw-hoodie.jpg", name: "BMW HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2000", desc: "Stylish printed hoodie." },
-            { id: 404, img: "images/new-york-hoodie.jpg", name: "NEW YORK HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2000", desc: "Stylish printed hoodie." },
+            // --- WINTER: PRINTED HOODIES - Rs. 1999 & 2499 ---
+            { id: 400, img: "images/bmw-m4-hoodie.jpg", name: "BMW M4 HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "1999", desc: "Stylish printed hoodie." },
+            { id: 401, img: "images/behind-hoodie.jpg", name: "BEHIND HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "1999", desc: "Stylish printed hoodie." },
+            { id: 402, img: "images/mustang-hoodie.jpg", name: "MUSTANG HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "1999", desc: "Stylish printed hoodie." },
+            { id: 403, img: "images/bmw-hoodie.jpg", name: "BMW HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "1999", desc: "Stylish printed hoodie." },
+            { id: 404, img: "images/new-york-hoodie.jpg", name: "NEW YORK HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "1999", desc: "Stylish printed hoodie." },
             
             // --- 4 NAYI HOODIES ---
-            { id: 405, img: "images/need-money-for-porsche-hoodie.jpg", name: "NEED MONEY FOR PORSCHE HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2000", desc: "Stylish printed hoodie." },
-            { id: 406, img: "images/starboy-hoodie.jpg", name: "STARBOY HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2500", desc: "Stylish printed hoodie." },
-            { id: 407, img: "images/travis-scott-hoodie.jpg", name: "TRAVIS SCOTT HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2000", desc: "Premium printed hoodie." },
-            { id: 408, img: "images/for-all-the-dogs-hoodie.jpg", name: "FOR ALL THE DOGS HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2500", desc: "Premium printed hoodie." },
+            { id: 405, img: "images/need-money-for-porsche-hoodie.jpg", name: "NEED MONEY FOR PORSCHE HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "1999", desc: "Stylish printed hoodie." },
+            { id: 406, img: "images/starboy-hoodie.jpg", name: "STARBOY HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2499", desc: "Stylish printed hoodie." },
+            { id: 407, img: "images/travis-scott-hoodie.jpg", name: "TRAVIS SCOTT HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "1999", desc: "Premium printed hoodie." },
+            { id: 408, img: "images/for-all-the-dogs-hoodie.jpg", name: "FOR ALL THE DOGS HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2499", desc: "Premium printed hoodie." },
 
 
-            // --- WINTER: ZIPPER JACKETS - Rs. 2000 ---
-            { id: 500, img: "images/batch-zipper.jpg", name: "BATCH ZIPPER", category: "Winter Zipper Jackets", season: "winter", price: "2000", desc: "Classic zip-up jacket." },
-            { id: 501, img: "images/navy-blue-zipper.jpg", name: "NAVY BLUE ZIPPER", category: "Winter Zipper Jackets", season: "winter", price: "2000", desc: "Classic zip-up jacket." },
-            { id: 502, img: "images/burgundy-zipper.jpg", name: "BURGUNDY ZIPPER", category: "Winter Zipper Jackets", season: "winter", price: "2000", desc: "Classic zip-up jacket." },
-            { id: 503, img: "images/blacks-zipper.jpg", name: "BLACKS ZIPPER", category: "Winter Zipper Jackets", season: "winter", price: "2000", desc: "Classic zip-up jacket." },
+            // --- WINTER: ZIPPER JACKETS - Rs. 1999 ---
+            { id: 500, img: "images/batch-zipper.jpg", name: "BATCH ZIPPER", category: "Winter Zipper Jackets", season: "winter", price: "1999", desc: "Classic zip-up jacket." },
+            { id: 501, img: "images/navy-blue-zipper.jpg", name: "NAVY BLUE ZIPPER", category: "Winter Zipper Jackets", season: "winter", price: "1999", desc: "Classic zip-up jacket." },
+            { id: 502, img: "images/burgundy-zipper.jpg", name: "BURGUNDY ZIPPER", category: "Winter Zipper Jackets", season: "winter", price: "1999", desc: "Classic zip-up jacket." },
+            { id: 503, img: "images/blacks-zipper.jpg", name: "BLACKS ZIPPER", category: "Winter Zipper Jackets", season: "winter", price: "1999", desc: "Classic zip-up jacket." },
             { id: 504, img: "images/brown-zipper-hoodie.jpg", name: "BROWN ZIPPER", category: "Winter Zipper Jackets", season: "winter", price: "1999", desc: "Classic brown zip-up hoodie." },
         ];
 
@@ -741,7 +747,7 @@
         function openSignatureDetail() {
             currentProduct = null;
             document.getElementById('modalTitle').textContent = "Signature Shirt (Black & White)";
-            document.getElementById('modalPrice').textContent = "Rs. 2000"; 
+            document.getElementById('modalPrice').textContent = "Rs. 1999"; 
             document.getElementById('modalDesc').innerHTML = "Premium signature collection. Available in Black and White. Customize print/text available at checkout.";
             
             currentImgIndex = 0;
@@ -771,7 +777,7 @@
             closeModal('productModal');
             
             const phoneNumber = "923327692458"; 
-            const message = `Hello DRIP COLLECTION! 👋\n\nI am a new customer from your website and I am interested in the *Signature Shirt (Black/White)* - Rs. 2000.\n\nPlease guide me on how to proceed with the order.`;
+            const message = `Hello DRIP COLLECTION! 👋\n\nI am a new customer from your website and I am interested in the *Signature Shirt (Black/White)* - Rs. 1999.\n\nPlease guide me on how to proceed with the order.`;
             
             const encodedMessage = encodeURIComponent(message);
             window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
