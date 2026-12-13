@@ -306,11 +306,11 @@
     <!-- ================= VIDEO INTRO ================= -->
     <div id="video-intro-container">
         <!-- Apni video ka naam yahan daalein -->
-        <video id="intro-video" autoplay muted playsinline>
+        <video id="intro-video" muted playsinline preload="auto">
             <source src="images/intro.mp4" type="video/mp4">
         </video>
         <!-- Apna logo yahan daalein -->
-        <img src="images/drip-logo.png" alt="DRIP COLLECTION" id="intro-logo">
+        
     </div>
 
     <!-- ================= COLLECTION ENTRANCE ANIMATION ================= -->
@@ -474,26 +474,38 @@
     <script>
         // ================= VIDEO INTRO LOGIC =================
         const video = document.getElementById('intro-video');
-        const introLogo = document.getElementById('intro-logo');
+        
         const introContainer = document.getElementById('video-intro-container');
+        let introClosed = false;
 
-        if(video) {
-            // Jab video apne aakhri frame ke qareeb pohanche (aakhri 0.5 second)
-            video.addEventListener('timeupdate', function() {
-                if (video.duration && video.currentTime >= video.duration - 0.5) {
-                    video.pause();
-                    introLogo.classList.add('logo-visible');
-                }
+        function closeIntro() {
+            if (introClosed) return;
+            introClosed = true;
+            if (introContainer) {
+                introContainer.classList.add('intro-hidden');
+                setTimeout(() => { introContainer.style.display = 'none'; }, 1000);
+            }
+            document.getElementById('home').classList.add('animate-page');
+        }
+
+        if (video && introContainer) {
+                       // Video POORI khatam hone ke baad hi intro hatao
+            video.addEventListener('ended', function() {
+                setTimeout(closeIntro, 800);
             });
 
-            // Video khatam hone ke baad intro ko hatao (e.g. 4.5 seconds baad)
-            setTimeout(() => {
-                if(introContainer) {
-                    introContainer.classList.add('intro-hidden');
-                    setTimeout(() => { introContainer.style.display = 'none'; }, 1000);
-                }
-                document.getElementById('home').classList.add('animate-page');
-            }, 4500); // Apni video ki duration ke hisaab se change karein
+            // Video load na ho ya chal na sake to seedha website dikhao
+            video.addEventListener('error', closeIntro);
+            const src = video.querySelector('source');
+            if (src) src.addEventListener('error', closeIntro);
+
+            // Jaise hi video chalne layak ho, play karo
+            const startPlay = () => { video.play().catch(closeIntro); };
+            if (video.readyState >= 3) { startPlay(); }
+            else { video.addEventListener('canplay', startPlay, { once: true }); }
+
+            // Safety: 10 second tak video shuru hi na hui (slow net) to intro hata do
+            setTimeout(() => { if (video.currentTime === 0) closeIntro(); }, 10000);
         } else {
             document.getElementById('home').classList.add('animate-page');
         }
