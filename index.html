@@ -36,50 +36,21 @@
         img { max-width: 100%; }
         .product-title, .sub-category-title, .season-main-title { overflow-wrap: anywhere; }
 
-        /* ================= PRELOADER ================= */
-        #preloader {
+        /* ================= VIDEO INTRO ================= */
+        #video-intro-container {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background-color: var(--bg-color); z-index: 99999;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
+            z-index: 99999; background: #05070A; display: flex; justify-content: center; align-items: center;
+            transition: opacity 1s ease;
         }
-        .loader-ring {
-            position: relative; width: 120px; height: 120px; margin-bottom: 30px;
-            display: flex; justify-content: center; align-items: center;
+        #intro-video {
+            width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;
         }
-        .loader-ring::before, .loader-ring::after { content: ''; position: absolute; border-radius: 50%; }
-        .loader-ring::before {
-            width: 100%; height: 100%; border: 2px solid rgba(212, 255, 0, 0.1);
-            border-top-color: var(--accent-color); animation: spin 1s linear infinite;
-            box-shadow: 0 0 20px rgba(212, 255, 0, 0.2);
+        #intro-logo {
+            position: relative; width: 250px; opacity: 0; transform: scale(0.9);
+            transition: all 1.5s cubic-bezier(0.16, 1, 0.3, 1); z-index: 2;
         }
-        .loader-ring::after {
-            width: 80%; height: 80%; border: 2px solid transparent;
-            border-bottom-color: var(--text-main); animation: spinReverse 1.5s linear infinite;
-        }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        @keyframes spinReverse { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } }
-        .loader-letter {
-            font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; color: var(--accent-color);
-            animation: pulse 1.5s ease-in-out infinite; z-index: 2;
-        }
-        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; text-shadow: 0 0 10px rgba(212,255,0,0.5); } 50% { transform: scale(1.1); opacity: 0.8; text-shadow: 0 0 30px rgba(212,255,0,0.8); } }
-        .loader-bar {
-            width: 200px; height: 3px; background: var(--border-color); border-radius: 10px;
-            position: relative; overflow: hidden;
-        }
-        .loader-bar::after {
-            content: ''; position: absolute; top: 0; left: 0; width: 50%; height: 100%;
-            background: var(--accent-color); border-radius: 10px; animation: loadingBar 1.5s ease-in-out infinite;
-            box-shadow: 0 0 10px var(--accent-color);
-        }
-        @keyframes loadingBar { 0% { left: -50%; } 100% { left: 100%; } }
-        .loader-text {
-            font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 5px;
-            color: var(--text-main); text-transform: uppercase; margin-top: 20px; opacity: 0; animation: fadeInText 2s ease forwards;
-        }
-        @keyframes fadeInText { 0% { opacity: 0; transform: translateY(10px); } 50% { opacity: 1; transform: translateY(0); } 100% { opacity: 1; transform: translateY(0); } }
-        .preloader-hidden { opacity: 0; visibility: hidden; }
+        .logo-visible { opacity: 1 !important; transform: scale(1) !important; }
+        .intro-hidden { opacity: 0; pointer-events: none; }
 
         /* ================= COLLECTION ENTRANCE ANIMATION ================= */
         #collection-transition {
@@ -148,7 +119,6 @@
         .hero-visual { width: 45%; height: 100%; position: relative; display: flex; align-items: center; justify-content: center; }
         .blob { position: absolute; width: 400px; height: 400px; background: #112240; border-radius: 50%; filter: blur(50px); z-index: 1; }
         
-        /* Hero Image (Front Page) */
         .hero-image-container { 
             width: 340px; height: 450px; background: var(--surface-color); border: 1px solid var(--border-color); 
             border-radius: 20px; z-index: 2; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.5); 
@@ -158,10 +128,7 @@
         .hero-image-container:hover { transform: rotate(0deg) scale(1.02); border-color: var(--accent-color); }
         
         .hero-image-container img { 
-            width: 100%; 
-            height: 100%; 
-            object-fit: contain; 
-            background: #000; 
+            width: 100%; height: 100%; object-fit: contain; background: #000; 
         }
 
         /* ================= SEASON CARDS ================= */
@@ -171,8 +138,6 @@
         .season-card { height: 350px; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 20px; display: flex; flex-direction: column; justify-content: flex-end; padding: 40px; position: relative; overflow: hidden; cursor: pointer; transition: 0.4s; }
         .season-card:hover { border-color: var(--accent-color); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(212, 255, 0, 0.1); }
         .season-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, transparent 0%, rgba(5,7,10,0.95) 100%); z-index: 1; }
-        .season-card.summer { background: radial-gradient(circle at top right, #4a2c00, #0D111A 70%); }
-        .season-card.winter { background: radial-gradient(circle at top right, #00224a, #0D111A 70%); }
         .season-card h3 { position: relative; z-index: 2; font-size: 2.5rem; margin-bottom: 10px;}
         .season-card span { position: relative; z-index: 2; color: var(--accent-color); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;}
 
@@ -180,11 +145,9 @@
         .collection-header { margin-bottom: 50px; text-align: center; }
         .collection-header h1 { font-size: 3.5rem; margin-bottom: 10px; }
 
-        /* ---- Season title ---- */
         #summer-section, #winter-section { counter-reset: cat; scroll-margin-top: 90px; margin-bottom: 60px; }
         .season-main-title { font-size: 3rem; color: var(--text-main); margin: 60px 0 40px; padding-bottom: 15px; border-bottom: 2px solid var(--border-color); }
 
-        /* ---- Each sub-section: numbered heading + line under heading + line at the bottom ---- */
         .category-block { counter-increment: cat; margin-bottom: 50px; padding-bottom: 40px; border-bottom: 1px solid var(--border-color); scroll-margin-top: 90px; }
         .sub-category-title { font-size: 1.8rem; color: var(--text-sub); margin: 0 0 25px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); font-family: 'Syne', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
         .sub-category-title::before { content: counter(cat) ". "; }
@@ -222,28 +185,9 @@
         .close-btn:hover { color: var(--accent-color); }
         
         .modal-img { 
-            width: 100%; 
-            height: 350px; 
-            background: #0A0E17; 
-            border-radius: 10px; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            color: #4A5568; 
-            margin-bottom: 20px; 
-            border: 1px solid var(--border-color); 
-            position: relative; 
-            overflow: hidden;
+            width: 100%; height: 350px; background: #0A0E17; border-radius: 10px; display: flex; justify-content: center; align-items: center; color: #4A5568; margin-bottom: 20px; border: 1px solid var(--border-color); position: relative; overflow: hidden;
         }
-        .modal-img img { 
-            width: 100%; 
-            height: 100%; 
-            object-fit: contain; 
-            position: absolute; 
-            top: 0; 
-            left: 0;
-            background: #000;
-        }
+        .modal-img img { width: 100%; height: 100%; object-fit: contain; position: absolute; top: 0; left: 0; background: #000; }
         
         .slider-btn {
             position: absolute; top: 50%; transform: translateY(-50%);
@@ -308,6 +252,7 @@
             .sub-category-title { font-size: 1.25rem; }
             .category-block { margin-bottom: 35px; padding-bottom: 30px; }
 
+            /* Card Images Fix for Mobile */
             .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; }
             .product-img { height: 230px; } 
             .product-img img { object-fit: cover; object-position: top; }
@@ -327,9 +272,12 @@
             .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 30px; }
             .footer-brand p { margin: 0 auto; }
             .footer-social { justify-content: center; }
+
+            /* Video Intro Mobile Fix */
+            #intro-video { object-fit: contain; background: #000; }
+            #intro-logo { width: 180px; }
         }
 
-        /* Chhote phones (480px se kam) */
         @media (max-width: 480px) {
             .logo { font-size: 16px; }
             .hero-visual { height: 380px; }
@@ -338,7 +286,6 @@
             .loader-text { letter-spacing: 3px; font-size: 0.85rem; }
         }
 
-        /* Bohat chhote phones (360px se kam) */
         @media (max-width: 360px) {
             .logo { font-size: 14px; }
             .hero h1 { font-size: 2rem; }
@@ -350,11 +297,14 @@
 </head>
 <body>
 
-    <!-- ================= PRELOADER ================= -->
-    <div id="preloader">
-        <div class="loader-ring"><div class="loader-letter">D</div></div>
-        <div class="loader-bar"></div>
-        <div class="loader-text">DRIP COLLECTION</div>
+    <!-- ================= VIDEO INTRO ================= -->
+    <div id="video-intro-container">
+        <!-- Apni video ka naam yahan daalein -->
+        <video id="intro-video" autoplay muted playsinline>
+            <source src="images/intro.mp4" type="video/mp4">
+        </video>
+        <!-- Apna logo yahan daalein -->
+        <img src="images/drip-logo.png" alt="DRIP COLLECTION" id="intro-logo">
     </div>
 
     <!-- ================= COLLECTION ENTRANCE ANIMATION ================= -->
@@ -398,13 +348,12 @@
             <div class="hero-visual">
                 <div class="blob"></div>
                 
-                <!-- FRONT PAGE: SIRF EK IMAGE (BLACK SHIRT) -->
                 <div class="hero-image-container" onclick="openSignatureDetail()">
                     <img src="images/signature-black.jpg" alt="Signature Black" onerror="this.style.display='none'">
                 </div>
             </div>
         </div>
-                <div class="section-heading"><h2>Shop by Season</h2><p>Explore our exclusive seasonal collections.</p></div>
+        <div class="section-heading"><h2>Shop by Season</h2><p>Explore our exclusive seasonal collections.</p></div>
         <div class="season-grid">
             <div class="season-card summer" style="background-image: url('images/summer.jpg'); background-size: cover; background-position: center;" onclick="showCollectionSeason('summer')">
                 <h3>Summer Collection</h3>
@@ -421,7 +370,6 @@
     <div id="collection" class="page-section">
         <div class="collection-header"><h1>The Collection</h1><p style="color: var(--text-sub);">Browse our complete range of premium apparel.</p></div>
         
-        <!-- ======== SUMMER ======== -->
         <div id="summer-section">
             <h2 class="season-main-title">Summer Collection</h2>
 
@@ -456,7 +404,6 @@
             </div>
         </div>
 
-        <!-- ======== WINTER ======== -->
         <div id="winter-section">
             <h2 class="season-main-title">Winter Collection</h2>
 
@@ -482,12 +429,11 @@
         </div>
     </div>
 
-    <!-- ================= MODALS (Only Product Detail, No Order Form) ================= -->
+    <!-- ================= MODALS ================= -->
     <div class="modal-overlay" id="productModal">
         <div class="modal-box">
             <button class="close-btn" onclick="closeModal('productModal')">&times;</button>
             
-            <!-- Slider Image -->
             <div class="modal-img" id="modalImg">
                 <img id="sliderImg" src="" alt="Product">
                 <button class="slider-btn slider-prev" onclick="prevImg(event)" style="display:none;">&#10094;</button>
@@ -498,7 +444,6 @@
             <p class="modal-price" id="modalPrice">Rs. 0</p>
             <p class="modal-desc" id="modalDesc">Product description will go here.</p>
             
-            <!-- Direct WhatsApp Button -->
             <button class="modal-submit" onclick="transitionToOrder()">Order on WhatsApp &rarr;</button>
         </div>
     </div>
@@ -521,12 +466,31 @@
 
     <!-- ================= JAVASCRIPT ================= -->
     <script>
-        window.addEventListener('load', () => {
+        // ================= VIDEO INTRO LOGIC =================
+        const video = document.getElementById('intro-video');
+        const introLogo = document.getElementById('intro-logo');
+        const introContainer = document.getElementById('video-intro-container');
+
+        if(video) {
+            // Jab video apne aakhri frame ke qareeb pohanche (aakhri 0.5 second)
+            video.addEventListener('timeupdate', function() {
+                if (video.duration && video.currentTime >= video.duration - 0.5) {
+                    video.pause();
+                    introLogo.classList.add('logo-visible');
+                }
+            });
+
+            // Video khatam hone ke baad intro ko hatao (e.g. 4.5 seconds baad)
             setTimeout(() => {
-                document.getElementById('preloader').classList.add('preloader-hidden');
+                if(introContainer) {
+                    introContainer.classList.add('intro-hidden');
+                    setTimeout(() => { introContainer.style.display = 'none'; }, 1000);
+                }
                 document.getElementById('home').classList.add('animate-page');
-            }, 2000); 
-        });
+            }, 4500); // Apni video ki duration ke hisaab se change karein
+        } else {
+            document.getElementById('home').classList.add('animate-page');
+        }
 
         function toggleMenu() {
             document.getElementById('nav-menu').classList.toggle('active');
@@ -659,7 +623,7 @@
             { id: 38, img: "images/lana-del-rey-t-shirt-4.jpg", name: "LANA DEL REY T-SHIRT 4", category: "Summer Shirts", season: "summer", price: "2000", desc: "Premium GenZ shirt.", isCustomizable: true },
 
             // --- SUMMER: URDU COLLECTION - Rs. 2000 ---
-            { id: 40, img: "images/urdu-t-shirt-1.jpg", name: "بلئ ایلیش T-SHIRT", category: "Urdu Collection", season: "summer", price: "2000", desc: "Premium Urdu collection shirt.", isCustomizable: true },
+
             { id: 41, img: "images/urdu-t-shirt-2.jpg", name: "وقت گزر جائے گا T-SHIRT", category: "Urdu Collection", season: "summer", price: "2000", desc: "Premium Urdu collection shirt.", isCustomizable: true },
             { id: 42, img: "images/urdu-t-shirt-3.jpg", name: "چپ کر T-SHIRT", category: "Urdu Collection", season: "summer", price: "2000", desc: "Premium Urdu collection shirt.", isCustomizable: true },
             { id: 43, img: "images/urdu-t-shirt-4.jpg", name: "گلابی عربی T-SHIRT", category: "Urdu Collection", season: "summer", price: "2000", desc: "Premium Urdu collection shirt.", isCustomizable: true },
@@ -677,12 +641,12 @@
             { id: 55, img: "images/desi-hip-hop-t-shirt.jpg", name: "DESI HIP HOP T-SHIRT", category: "Desi Hip Hop", season: "summer", price: "2000", desc: "Desi Hip Hop Collection.", isCustomizable: true },
 
             // --- SUMMER: BAGGY PANTS - Rs. 3000 ---
-            { id: 100, img: "images/black-baggy-trouser.jpg", name: "BLACK BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "3000", desc: "Classic baggy trouser." },
-            { id: 101, img: "images/charcoal-baggy-trouser.jpg", name: "CHARCOAL BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "3000", desc: "Classic baggy trouser." },
-            { id: 102, img: "images/grey-baggy-trouser.jpg", name: "GREY BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "3000", desc: "Classic baggy trouser." },
-            { id: 103, img: "images/batch-trouser.jpg", name: "BATCH TROUSER", category: "Summer Baggy Pants", season: "summer", price: "3000", desc: "Classic baggy trouser." },
-            { id: 104, img: "images/printed-baggy-trouser.jpg", name: "PRINTED BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "3000", desc: "Classic baggy trouser." },
-            { id: 105, img: "images/printed-baggy-trouser-2.jpg", name: "PRINTED BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "3000", desc: "Classic baggy trouser." },
+            { id: 100, img: "images/black-baggy-trouser.jpg", name: "BLACK BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1600", desc: "Classic baggy trouser." },
+            { id: 101, img: "images/charcoal-baggy-trouser.jpg", name: "CHARCOAL BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1600", desc: "Classic baggy trouser." },
+            { id: 102, img: "images/grey-baggy-trouser.jpg", name: "GREY BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1600", desc: "Classic baggy trouser." },
+            { id: 103, img: "images/batch-trouser.jpg", name: "BATCH TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1800", desc: "Classic baggy trouser." },
+            { id: 104, img: "images/printed-baggy-trouser.jpg", name: "PRINTED BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1800", desc: "Classic baggy trouser." },
+            { id: 105, img: "images/printed-baggy-trouser-2.jpg", name: "PRINTED BAGGY TROUSER", category: "Summer Baggy Pants", season: "summer", price: "1800", desc: "Classic baggy trouser." },
 
             // --- SUMMER: PREMIUM BAGGY JEANS - Rs. 3000 ---
             { id: 110, img: "images/blue-baggy-jeans.jpg", name: "LIGHT BLUE BAGGY JEANS", category: "Premium Baggy Jeans", season: "summer", price: "3000", desc: "Premium denim jeans." },
@@ -716,21 +680,28 @@
             { id: 309, img: "images/sweatshirt-black.jpg", name: "SWEATSHIRT BLACK", category: "Winter Sweatshirts", season: "winter", price: "1750", desc: "Classic sweatshirt." },
             { id: 310, img: "images/sweatshirt-pink.jpg", name: "SWEATSHIRT PINK", category: "Winter Sweatshirts", season: "winter", price: "1750", desc: "Classic sweatshirt." },
 
-            // --- WINTER: PRINTED HOODIES - Rs. 2000 ---
+            // --- WINTER: PRINTED HOODIES - Rs. 2000 & 2500 ---
             { id: 400, img: "images/bmw-m4-hoodie.jpg", name: "BMW M4 HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2000", desc: "Stylish printed hoodie." },
             { id: 401, img: "images/behind-hoodie.jpg", name: "BEHIND HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2000", desc: "Stylish printed hoodie." },
             { id: 402, img: "images/mustang-hoodie.jpg", name: "MUSTANG HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2000", desc: "Stylish printed hoodie." },
             { id: 403, img: "images/bmw-hoodie.jpg", name: "BMW HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2000", desc: "Stylish printed hoodie." },
             { id: 404, img: "images/new-york-hoodie.jpg", name: "NEW YORK HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2000", desc: "Stylish printed hoodie." },
+            
+            // --- 4 NAYI HOODIES ---
+            { id: 405, img: "images/need-money-for-porsche-hoodie.jpg", name: "NEED MONEY FOR PORSCHE HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2000", desc: "Stylish printed hoodie." },
+            { id: 406, img: "images/starboy-hoodie.jpg", name: "STARBOY HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2500", desc: "Stylish printed hoodie." },
+            { id: 407, img: "images/travis-scott-hoodie.jpg", name: "TRAVIS SCOTT HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2000", desc: "Premium printed hoodie." },
+            { id: 408, img: "images/for-all-the-dogs-hoodie.jpg", name: "FOR ALL THE DOGS HOODIE", category: "Winter Printed Hoodies", season: "winter", price: "2500", desc: "Premium printed hoodie." },
+
 
             // --- WINTER: ZIPPER JACKETS - Rs. 2000 ---
             { id: 500, img: "images/batch-zipper.jpg", name: "BATCH ZIPPER", category: "Winter Zipper Jackets", season: "winter", price: "2000", desc: "Classic zip-up jacket." },
             { id: 501, img: "images/navy-blue-zipper.jpg", name: "NAVY BLUE ZIPPER", category: "Winter Zipper Jackets", season: "winter", price: "2000", desc: "Classic zip-up jacket." },
             { id: 502, img: "images/burgundy-zipper.jpg", name: "BURGUNDY ZIPPER", category: "Winter Zipper Jackets", season: "winter", price: "2000", desc: "Classic zip-up jacket." },
-            { id: 503, img: "images/blacks-zipper.jpg", name: "BLACKS ZIPPER", category: "Winter Zipper Jackets", season: "winter", price: "2000", desc: "Classic zip-up jacket." }
+            { id: 503, img: "images/blacks-zipper.jpg", name: "BLACKS ZIPPER", category: "Winter Zipper Jackets", season: "winter", price: "2000", desc: "Classic zip-up jacket." },
+            { id: 504, img: "images/brown-zipper-hoodie.jpg", name: "BROWN ZIPPER", category: "Winter Zipper Jackets", season: "winter", price: "1999", desc: "Classic brown zip-up hoodie." },
         ];
 
-        // Update Card HTML to include image tag
         function createCardHTML(product) {
             return `
                 <div class="product-card">
@@ -764,7 +735,6 @@
 
         let currentProduct = null;
 
-        // ================= SIGNATURE SHIRT SLIDER LOGIC =================
         let signatureImages = ["images/signature-black.jpg", "images/signature-white.jpg"];
         let currentImgIndex = 0;
 
@@ -807,7 +777,6 @@
             window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
         }
 
-        // ================= NORMAL PRODUCT MODAL LOGIC =================
         function openProductDetail(productId) {
             currentProduct = products.find(p => p.id === productId);
             if(!currentProduct) return;
